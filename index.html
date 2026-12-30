@@ -193,6 +193,8 @@
   }
   .screen.show{transform:none}
   #screenChat{z-index:51}
+  #screenWx{z-index:52}
+  #screenWxLand{z-index:53}
   .sb{height:50px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:14.5px;font-weight:600}
 
   .msghd{height:46px;flex:0 0 auto;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid #F2F3F5;position:relative}
@@ -250,6 +252,59 @@
   .inputbar .field{flex:1 1 auto;background:#F5F6F8;border-radius:999px;padding:9px 12px;font-size:12.5px;color:#B4B8BF}
   .inputbar .mic{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#F5F6F8;display:grid;place-items:center;color:#7E8794}
   .aigen{flex:0 0 auto;text-align:center;font-size:9.5px;color:#C0C4CB;padding:0 0 8px;background:#fff}
+
+  /* ---------- 微信连接页 ---------- */
+  .screen.dark{background:#000}
+  .sb.light{color:#fff}
+  .screen.dark .sb-right .bars i{background:#fff}
+  .screen.dark .sb-right .wifi path{fill:#fff}
+  .screen.dark .sb-right .bat{border-color:#fff}
+  .screen.dark .sb-right .bat i{background:#fff}
+  .wx-top{position:relative;height:46px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+  .wx-x{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;background:none;color:#fff;display:grid;place-items:center}
+  .wx-cap{background:rgba(255,255,255,.14);color:#EDEDED;font-size:13px;padding:9px 18px;border-radius:999px;max-width:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wx-body{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;padding-top:104px}
+  .wx-tip{font-size:15px;color:#E8E8E8}
+  .wx-icons{display:flex;align-items:center;gap:15px;margin-top:54px}
+  .app-icon{width:62px;height:62px;border-radius:15px;background:linear-gradient(160deg,#FF8A3D,#FF5C00);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;letter-spacing:-.6px;box-shadow:0 8px 20px rgba(255,92,0,.32)}
+  .wx-dots{display:flex;gap:5px}
+  .wx-dots i{width:5px;height:5px;border-radius:50%;background:#5C5C5C;animation:dotPulse 1.2s ease-in-out infinite}
+  .wx-dots i:nth-child(2){animation-delay:.2s}
+  .wx-dots i:nth-child(3){animation-delay:.4s}
+  @keyframes dotPulse{0%,100%{opacity:.35}50%{opacity:1}}
+  .wx-logo{width:62px;height:62px;border-radius:15px;background:#07C160;display:grid;place-items:center}
+  .home-bar{height:32px;flex:0 0 auto;display:grid;place-items:center}
+  .home-bar i{width:130px;height:5px;border-radius:3px;background:#3C3C3C}
+
+  /* ---------- 企业微信海报页 ---------- */
+  #screenWxLand{background:linear-gradient(176deg,#2A66EC 0%,#3A84FF 40%,#6FB2FF 74%,#A8D3FF 100%)}
+  .wxl-top{height:42px;flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 10px;position:relative;z-index:3}
+  .wxl-top .rbtn{width:24px;height:24px;border:0;background:none;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+  .wxl-cap{flex:1 1 auto;display:flex;align-items:center;gap:6px;background:rgba(12,32,66,.55);color:#fff;font-size:10px;padding:6px 10px;border-radius:999px;white-space:nowrap;overflow:hidden}
+  .wxl-cap i{width:15px;height:15px;border-radius:50%;background:linear-gradient(160deg,#FF8A3D,#FF5C00);flex:0 0 auto;display:grid;place-items:center;font-size:7px;font-weight:800;color:#fff;font-style:normal}
+  .wxl-body{flex:1 1 auto;overflow-y:auto;padding:0 14px 10px;text-align:center;position:relative;z-index:2;display:flex;flex-direction:column}
+  .wxl-brand{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;margin-top:2px}
+  .wxl-brand .mk{width:17px;height:17px;border-radius:5px;background:#fff;color:#FF6A00;font-size:8px;display:grid;place-items:center;font-weight:800}
+  .wxl-body h2{font-size:27px;line-height:1.34;color:#fff;font-weight:800;margin-top:14px;letter-spacing:-.6px;text-shadow:0 2px 10px rgba(8,46,110,.22)}
+  .wxl-perks{display:flex;gap:4px;margin-top:13px}
+  .perk{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:5px}
+  .perk .ic{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;color:#fff}
+  .perk span{font-size:8.5px;color:#fff;opacity:.96;line-height:1.25}
+  .wxl-card{margin-top:16px;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.5);border-radius:16px;padding:13px 11px 11px}
+  .wxl-qr{width:158px;height:158px;margin:0 auto;background:#fff;border-radius:10px;padding:9px}
+  .wxl-qr svg{display:block;width:100%;height:100%}
+  .wxl-add{margin-top:9px;background:rgba(255,255,255,.92);color:#2A66EC;font-size:11.5px;font-weight:600;border-radius:999px;padding:6px 0}
+  .wxl-tip{font-size:8.5px;color:rgba(255,255,255,.85);margin-top:7px}
+  .wxl-foot{margin-top:auto;padding:16px 0 10px;display:flex;align-items:center;justify-content:center;gap:9px}
+  .truck{width:58px;height:26px;position:relative;flex:0 0 auto}
+  .truck .box{position:absolute;left:0;bottom:3px;width:42px;height:19px;background:#fff;border-radius:2px}
+  .truck .cab{position:absolute;left:42px;bottom:3px;width:15px;height:14px;background:#fff;border-radius:2px 3px 2px 2px}
+  .truck .w{position:absolute;bottom:-1px;width:8px;height:8px;border-radius:50%;background:#1B3A66;border:2px solid #fff;box-sizing:content-box}
+  .truck .w1{left:9px}
+  .truck .w2{left:40px}
+  .wxl-foot .txt{text-align:left}
+  .wxl-foot .txt b{display:block;font-size:12.5px;font-weight:800;color:#fff;line-height:1.3}
+  .wxl-foot .txt span{font-size:9px;color:rgba(255,255,255,.9)}
 
   .pending{opacity:0}
   .pending.appear{animation:msgIn .3s ease forwards}
@@ -607,6 +662,92 @@
         </div>
         <div class="aigen">部分内容由 AI 生成</div>
       </div>
+
+      <!-- ===== 微信连接页 ===== -->
+      <div class="screen dark" id="screenWx">
+        <div class="sb light">
+          <div>22:13</div>
+          <div class="sb-right">
+            <span class="bars"><i></i><i></i><i></i><i></i></span>
+            <svg class="wifi" viewBox="0 0 16 12"><path d="M8 11.4l1.9-2.3a2.8 2.8 0 0 0-3.8 0L8 11.4z"/><path d="M8 6.6c1.2 0 2.2.4 3 1.1l1.2-1.5A7.2 7.2 0 0 0 8 4.4c-1.6 0-3.1.6-4.2 1.7l1.2 1.5c.8-.6 1.9-1 3-1z"/><path d="M8 2c2.3 0 4.4.9 6 2.3l1.2-1.5A11 11 0 0 0 8 .2 11 11 0 0 0 .8 2.8l1.2 1.5A9.2 9.2 0 0 1 8 2z"/></svg>
+            <span class="bat"><i></i></span>
+          </div>
+        </div>
+        <div class="wx-top">
+          <button class="wx-x" id="wxClose">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <div class="wx-cap">微信 · 粘贴自：货拉拉</div>
+        </div>
+        <div class="wx-body">
+          <div class="wx-tip">正在连接</div>
+          <div class="wx-icons">
+            <div class="app-icon">货拉拉</div>
+            <div class="wx-dots"><i></i><i></i><i></i></div>
+            <div class="wx-logo">
+              <svg width="34" height="30" viewBox="0 0 34 30" fill="#fff">
+                <ellipse cx="12.6" cy="11.4" rx="9.4" ry="7.9"/>
+                <path d="M6.6 17.6l-1.4 4.1 4.7-2.2z"/>
+                <ellipse cx="23.2" cy="18.6" rx="7.5" ry="6.3" stroke="#07C160" stroke-width="1.5"/>
+                <path d="M28.4 23.7l1.2 3.4-3.9-1.9z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="home-bar"><i></i></div>
+      </div>
+
+      <!-- ===== 货拉拉企业微信海报页 ===== -->
+      <div class="screen" id="screenWxLand">
+        <div class="sb light">
+          <div>22:13</div>
+          <div class="sb-right">
+            <span class="bars"><i></i><i></i><i></i><i></i></span>
+            <svg class="wifi" viewBox="0 0 16 12"><path d="M8 11.4l1.9-2.3a2.8 2.8 0 0 0-3.8 0L8 11.4z"/><path d="M8 6.6c1.2 0 2.2.4 3 1.1l1.2-1.5A7.2 7.2 0 0 0 8 4.4c-1.6 0-3.1.6-4.2 1.7l1.2 1.5c.8-.6 1.9-1 3-1z"/><path d="M8 2c2.3 0 4.4.9 6 2.3l1.2-1.5A11 11 0 0 0 8 .2 11 11 0 0 0 .8 2.8l1.2 1.5A9.2 9.2 0 0 1 8 2z"/></svg>
+            <span class="bat"><i></i></span>
+          </div>
+        </div>
+        <div class="wxl-top">
+          <button class="rbtn" id="wxlBack">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="wxl-cap"><i>货</i>货拉拉货主 · 物流小程序提供服务</div>
+          <button class="rbtn" id="wxlClose">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+        <div class="wxl-body">
+          <div class="wxl-brand"><span class="mk">货</span>货拉拉</div>
+          <h2>添加企业微信<br>享受专属找车服务</h2>
+          <div class="wxl-perks">
+            <div class="perk">
+              <div class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg></div>
+              <span>一对一服务</span>
+            </div>
+            <div class="perk">
+              <div class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16"/><path d="M8 9h6.5a3 3 0 0 1 0 6H9"/></svg></div>
+              <span>了解价格信息</span>
+            </div>
+            <div class="perk">
+              <div class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h16v9H4z"/><path d="M3 7h18v3H3z"/><path d="M12 7v12"/></svg></div>
+              <span>及时领取优惠</span>
+            </div>
+            <div class="perk">
+              <div class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11v9H3z"/><path d="M14 12h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div>
+              <span>提供找车服务</span>
+            </div>
+          </div>
+          <div class="wxl-card">
+            <div class="wxl-qr" id="qrNode"></div>
+            <div class="wxl-add">长按二维码添加</div>
+            <div class="wxl-tip">如添加失败，截图 → 打开微信扫码添加</div>
+          </div>
+          <div class="wxl-foot">
+            <div class="truck"><i class="box"></i><i class="cab"></i><i class="w w1"></i><i class="w w2"></i></div>
+            <div class="txt"><b>找货车 更划算</b><span>用货拉拉</span></div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ================= 右侧说明 ================= -->
@@ -635,7 +776,7 @@
         </div>
         <div class="step" data-step="4">
           <span class="n">4</span>
-          <div><b>选择微信 / IM 调度</b><p>选 IM 后跳「会话消息」→ 货拉拉调度员，自动推送当前订单卡片并发出「帮我找车」。</p></div>
+          <div><b>选择微信 / IM 调度</b><p>微信 → 「正在连接」跳企业微信海报；IM → 会话列表 → 调度员会话，自动推送订单卡片与「帮我找车」。</p></div>
         </div>
         <div class="step" data-step="5">
           <span class="n">5</span>
@@ -667,8 +808,9 @@
     confirmOpen: false,  // 勿扰确认弹窗
     contactOpen: false,  // 联系调度弹窗
     pendingScope: 'order',
-    screen: 'main'       // 'main' | 'msg' | 'chat'
+    screen: 'main'       // 'main' | 'msg' | 'chat' | 'wx' | 'wxLand'
   };
+  let wxTimer = null;
 
   const els = {
     sw: $('#dndSwitch'),
@@ -686,6 +828,8 @@
     sheetContact: $('#sheetContact'),
     screenMsg: $('#screenMsg'),
     screenChat: $('#screenChat'),
+    screenWx: $('#screenWx'),
+    screenWxLand: $('#screenWxLand'),
     convSub: $('#convSub'),
     chatMsgs: $('#chatMsgs'),
     toast: $('#toast')
@@ -749,6 +893,8 @@
     /* 消息 / 会话覆盖屏 */
     els.screenMsg.classList.toggle('show', st.screen === 'msg');
     els.screenChat.classList.toggle('show', st.screen === 'chat');
+    els.screenWx.classList.toggle('show', st.screen === 'wx');
+    els.screenWxLand.classList.toggle('show', st.screen === 'wxLand');
 
     $$('[data-scope]').forEach(o => o.classList.toggle('selected', o.dataset.scope === st.pendingScope));
 
@@ -847,6 +993,9 @@
         setTimeout(() => { els.toast.hidden = true; st.screen = 'msg'; render(); }, 300);
       } else {
         toast('已通过微信联系平台调度');
+        setTimeout(() => { els.toast.hidden = true; st.screen = 'wx'; render(); }, 300);
+        clearTimeout(wxTimer);
+        wxTimer = setTimeout(openWxLand, 2100);
       }
     });
   });
@@ -856,8 +1005,33 @@
   $('#msgBack').addEventListener('click', () => { st.screen = 'main'; render(); });
   $('#chatBack').addEventListener('click', () => { st.screen = 'msg'; render(); });
 
-  function openChat(){
-    st.screen = 'chat';
+  /* ---------- 微信连接页 / 企业微信海报页 ---------- */
+  $('#wxClose').addEventListener('click', () => { clearTimeout(wxTimer); st.screen = 'main'; render(); });
+  $('#wxlBack').addEventListener('click', () => { st.screen = 'wx'; render(); });
+  $('#wxlClose').addEventListener('click', () => { clearTimeout(wxTimer); st.screen = 'main'; render(); });
+
+  function openWxLand(){ st.screen = 'wxLand'; render(); }
+
+  function buildQR(){
+    const N = 25;
+    let seed = 20261020, rects = '';
+    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    for (let y = 0; y < N; y++){
+      for (let x = 0; x < N; x++){
+        const finder = (x < 7 && y < 7) || (x > N - 8 && y < 7) || (x < 7 && y > N - 8);
+        if (finder) continue;
+        if (rnd() > 0.5) rects += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+      }
+    }
+    const f = (ox, oy) => `<rect x="${ox}" y="${oy}" width="7" height="7" fill="none" stroke="#111" stroke-width="1"/>`
+      + `<rect x="${ox + 2}" y="${oy + 2}" width="3" height="3"/>`;
+    $('#qrNode').innerHTML = `<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges">`
+      + `<rect width="${N}" height="${N}" fill="#fff"/><g fill="#111">${rects}</g>`
+      + `${f(0, 0)}${f(N - 7, 0)}${f(0, N - 7)}</svg>`;
+  }
+  buildQR();
+
+  function openChat(){    st.screen = 'chat';
     render();
     const rows = $$('#chatMsgs .pending');
     rows.forEach(r => r.classList.remove('appear'));
@@ -882,6 +1056,7 @@
     st.dnd = false; st.scope = null; st.channel = null;
     st.confirmOpen = false; st.contactOpen = false; st.pendingScope = 'order';
     st.screen = 'main';
+    clearTimeout(wxTimer);
     els.convSub.textContent = '请确认以200元报价';
     $$('#chatMsgs .pending').forEach(r => r.classList.remove('appear'));
     render();
