@@ -186,6 +186,75 @@
     animation:fade .2s ease;line-height:1.4;
   }
 
+  /* ---------- 消息 / 聊天 覆盖屏 ---------- */
+  .screen{
+    position:absolute;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column;
+    transform:translateX(100%);transition:transform .26s cubic-bezier(.22,.72,.28,1);
+  }
+  .screen.show{transform:none}
+  #screenChat{z-index:51}
+  .sb{height:50px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:14.5px;font-weight:600}
+
+  .msghd{height:46px;flex:0 0 auto;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid #F2F3F5;position:relative}
+  .msghd .tab{font-size:16px;color:#9A9A9A;position:relative;padding-bottom:2px}
+  .msghd .tab.on{color:#16181D;font-weight:700}
+  .msghd .dot{position:absolute;top:-2px;right:-6px;width:5px;height:5px;border-radius:50%;background:#FF3B30}
+  .msghd .back,.chathd .back{border:0;background:transparent;padding:0;cursor:pointer}
+  .msghd .back{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;display:grid;place-items:center;color:#3A3F48}
+  .sysbanner{flex:0 0 auto;background:#FFF6E5;color:#8A6A2F;font-size:11.5px;padding:9px 14px;display:flex;align-items:center;gap:6px}
+  .sysbanner u{margin-left:auto;text-decoration:none;color:#C77A12;border:1px solid #F3D9A8;border-radius:999px;padding:2px 9px;font-size:11px;background:#fff}
+  .convlist{flex:1 1 auto;overflow-y:auto}
+  .conv{display:flex;gap:11px;padding:13px 16px;border-bottom:1px solid #F5F6F8;align-items:flex-start;background:#fff;cursor:default}
+  .conv.active{background:#FFFAF5;cursor:pointer}
+  .conv-ava{width:40px;height:40px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;background:#F0E6DC}
+  .conv-ava.hot{background:linear-gradient(150deg,#FFB27A,#FF7A45)}
+  .conv-main{flex:1 1 auto;min-width:0}
+  .conv-top{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600}
+  .conv-top em{font-style:normal;font-size:9.5px;font-weight:600;color:#fff;background:#FF6A00;border-radius:3px;padding:1px 4px}
+  .conv-top span{margin-left:auto;font-size:11px;color:#B0B0B0;font-weight:400}
+  .conv-sub{font-size:12.5px;color:#9A9A9A;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .tabbar{height:62px;flex:0 0 auto;border-top:1px solid #F2F3F5;display:flex;background:#fff}
+  .tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:#9A9A9A;position:relative}
+  .tb.on{color:#FF6A00;font-weight:600}
+  .tb .badge{position:absolute;top:4px;right:15px;background:#FF3B30;color:#fff;font-size:9px;border-radius:999px;padding:1px 4px;line-height:1.3}
+
+  .chathd{height:46px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #F2F3F5;position:relative}
+  .chathd b{font-size:16px;font-weight:600}
+  .chathd .back{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;color:#16181D}
+  .orderstrip{flex:0 0 auto;padding:9px 16px 11px;border-bottom:1px solid #F2F3F5;font-size:11px;color:#9A9A9A}
+  .orderstrip .route{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:#16181D;font-weight:600}
+  .orderstrip .pin{width:14px;height:14px;border-radius:50%;background:#16181D;color:#fff;font-size:8px;display:grid;place-items:center;flex:0 0 auto;font-style:normal}
+  .orderstrip .pin.to{background:#FF6A00}
+  .orderstrip .arrow{color:#C0C4CB}
+
+  .msgs{flex:1 1 auto;overflow-y:auto;background:#F5F6F8;padding:12px 14px}
+  .daydiv{text-align:center;font-size:10.5px;color:#B0B0B0;margin:2px 0 10px}
+  .msgrow{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
+  .msgrow.me{flex-direction:row-reverse}
+  .avt{width:30px;height:30px;border-radius:50%;flex:0 0 auto;background:linear-gradient(150deg,#FFB27A,#FF7A45);color:#fff;font-size:11px;display:grid;place-items:center}
+  .avt.me{background:#D9DAF2;color:#7A7CC0}
+  .bubble{max-width:240px;background:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;color:#222}
+  .msgrow.me .bubble{background:#FFE9D8}
+  .cardmsg{width:244px;background:#fff;border-radius:12px;padding:11px 12px}
+  .cardmsg .t{font-size:13.5px;font-weight:600;margin-bottom:9px}
+  .cardmsg .ln{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:#3A3F48;margin-bottom:7px;line-height:1.4}
+  .cardmsg .ln i{width:15px;height:15px;border-radius:50%;background:#16181D;color:#fff;font-size:8px;display:grid;place-items:center;flex:0 0 auto;font-style:normal;margin-top:1px}
+  .cardmsg .ln i.dest{background:#FF6A00}
+  .cardmsg .meta{font-size:10.5px;color:#9A9A9A;margin-top:3px;line-height:1.5}
+  .cardmsg .act{display:flex;justify-content:flex-end;margin-top:9px}
+  .cardmsg .act button{border:0;background:#FF6A00;color:#fff;font-size:11.5px;font-weight:600;border-radius:999px;padding:5px 13px;font-family:inherit}
+
+  .inputbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid #F2F3F5;background:#fff}
+  .inputbar .pick{flex:0 0 auto;border:1px solid #E8EAEE;border-radius:999px;padding:5px 10px;font-size:11.5px;color:#4A4A4A;background:#fff}
+  .inputbar .field{flex:1 1 auto;background:#F5F6F8;border-radius:999px;padding:9px 12px;font-size:12.5px;color:#B4B8BF}
+  .inputbar .mic{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#F5F6F8;display:grid;place-items:center;color:#7E8794}
+  .aigen{flex:0 0 auto;text-align:center;font-size:9.5px;color:#C0C4CB;padding:0 0 8px;background:#fff}
+
+  .pending{opacity:0}
+  .pending.appear{animation:msgIn .3s ease forwards}
+  @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
   @media (max-width:920px){
     body{padding:24px 16px 48px}
     .head{flex-direction:column;align-items:flex-start;gap:14px}
@@ -411,6 +480,133 @@
       </div>
 
       <div class="toast" id="toast" hidden></div>
+
+      <!-- ===== 会话消息列表 ===== -->
+      <div class="screen" id="screenMsg">
+        <div class="sb">
+          <div>21:17</div>
+          <div class="sb-right">
+            <span class="bars"><i></i><i></i><i></i><i></i></span>
+            <svg class="wifi" viewBox="0 0 16 12"><path d="M8 11.4l1.9-2.3a2.8 2.8 0 0 0-3.8 0L8 11.4z"/><path d="M8 6.6c1.2 0 2.2.4 3 1.1l1.2-1.5A7.2 7.2 0 0 0 8 4.4c-1.6 0-3.1.6-4.2 1.7l1.2 1.5c.8-.6 1.9-1 3-1z"/><path d="M8 2c2.3 0 4.4.9 6 2.3l1.2-1.5A11 11 0 0 0 8 .2 11 11 0 0 0 .8 2.8l1.2 1.5A9.2 9.2 0 0 1 8 2z"/></svg>
+            <span class="bat"><i></i></span>
+          </div>
+        </div>
+        <div class="msghd">
+          <button class="back" id="msgBack">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="tab" style="margin-left:26px">系统消息<span class="dot"></span></span>
+          <span class="tab on">会话消息</span>
+        </div>
+        <div class="sysbanner">
+          <span>开启悬浮窗权限，及时收取消息通知</span>
+          <u>去开启</u>
+        </div>
+        <div class="convlist">
+          <div class="conv">
+            <div class="conv-ava">阿</div>
+            <div class="conv-main">
+              <div class="conv-top">[阿里地区…--西南]<span>10月20日</span></div>
+              <div class="conv-sub">订单已取消</div>
+            </div>
+          </div>
+          <div class="conv active" id="convDispatch">
+            <div class="conv-ava hot">调</div>
+            <div class="conv-main">
+              <div class="conv-top">货拉拉调度员<em>官方</em><span>今天 20:40</span></div>
+              <div class="conv-sub" id="convSub">请确认以200元报价</div>
+            </div>
+          </div>
+          <div class="conv">
+            <div class="conv-ava">尾</div>
+            <div class="conv-main">
+              <div class="conv-top">尾号2582<span>10月13日</span></div>
+              <div class="conv-sub">温馨提示</div>
+            </div>
+          </div>
+          <div class="conv">
+            <div class="conv-ava">尾</div>
+            <div class="conv-main">
+              <div class="conv-top">尾号0018<span>10月8日</span></div>
+              <div class="conv-sub">额外费用沟通消息</div>
+            </div>
+          </div>
+          <div class="conv">
+            <div class="conv-ava">尾</div>
+            <div class="conv-main">
+              <div class="conv-top">尾号2313<span>9月22日</span></div>
+              <div class="conv-sub">请将回单送回至以下地址</div>
+            </div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tb">抢单</div>
+          <div class="tb">订单</div>
+          <div class="tb">服务</div>
+          <div class="tb on">消息<span class="badge">38</span></div>
+          <div class="tb">我的</div>
+        </div>
+      </div>
+
+      <!-- ===== 与调度员会话 ===== -->
+      <div class="screen" id="screenChat">
+        <div class="sb">
+          <div>20:40</div>
+          <div class="sb-right">
+            <span class="bars"><i></i><i></i><i></i><i></i></span>
+            <svg class="wifi" viewBox="0 0 16 12"><path d="M8 11.4l1.9-2.3a2.8 2.8 0 0 0-3.8 0L8 11.4z"/><path d="M8 6.6c1.2 0 2.2.4 3 1.1l1.2-1.5A7.2 7.2 0 0 0 8 4.4c-1.6 0-3.1.6-4.2 1.7l1.2 1.5c.8-.6 1.9-1 3-1z"/><path d="M8 2c2.3 0 4.4.9 6 2.3l1.2-1.5A11 11 0 0 0 8 .2 11 11 0 0 0 .8 2.8l1.2 1.5A9.2 9.2 0 0 1 8 2z"/></svg>
+            <span class="bat"><i></i></span>
+          </div>
+        </div>
+        <div class="chathd">
+          <button class="back" id="chatBack">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <b>货拉拉调度员</b>
+        </div>
+        <div class="orderstrip">
+          <div>订单时间 10月20日 22:22</div>
+          <div class="route">
+            <i class="pin">装</i>华西测试-噶尔县-狮泉河镇…
+            <span class="arrow">→</span>
+            <i class="pin to">卸</i>西南
+          </div>
+        </div>
+        <div class="msgs" id="chatMsgs">
+          <div class="daydiv">今天 20:40</div>
+          <div class="msgrow">
+            <div class="avt">调</div>
+            <div class="bubble">师傅您好，我是货拉拉官方调度员。您已开启电话勿扰，我在这里帮您找车。</div>
+          </div>
+          <div class="msgrow me pending">
+            <div class="avt me">货</div>
+            <div class="cardmsg">
+              <div class="t">我的订单 · 待找车</div>
+              <div class="ln"><i>装</i><span>华西测试-噶尔县-狮泉河镇北京路</span></div>
+              <div class="ln"><i class="dest">卸</i><span>狮泉河镇北京南路10号</span></div>
+              <div class="meta">用车时间：10月20日 20:39 · 厢式 12.7*1.5*1.5米</div>
+              <div class="meta">我的出价：500 元</div>
+              <div class="act"><button>查看详情</button></div>
+            </div>
+          </div>
+          <div class="msgrow me pending">
+            <div class="avt me">货</div>
+            <div class="bubble">帮我找车</div>
+          </div>
+          <div class="msgrow pending">
+            <div class="avt">调</div>
+            <div class="bubble">收到，正在为您联系附近司机，找到后在这里同步，请留意 App 内消息。</div>
+          </div>
+        </div>
+        <div class="inputbar">
+          <span class="pick">选择订单</span>
+          <span class="field">请输入内容</span>
+          <span class="mic">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+          </span>
+        </div>
+        <div class="aigen">部分内容由 AI 生成</div>
+      </div>
     </div>
 
     <!-- ================= 右侧说明 ================= -->
@@ -439,7 +635,7 @@
         </div>
         <div class="step" data-step="4">
           <span class="n">4</span>
-          <div><b>选择微信 / IM 调度</b><p>电话通道关闭后，用文字渠道承接用户主动咨询，卡片内回显联系结果。</p></div>
+          <div><b>选择微信 / IM 调度</b><p>选 IM 后跳「会话消息」→ 货拉拉调度员，自动推送当前订单卡片并发出「帮我找车」。</p></div>
         </div>
         <div class="step" data-step="5">
           <span class="n">5</span>
@@ -470,7 +666,8 @@
     channel: null,       // 'wechat' | 'im'
     confirmOpen: false,  // 勿扰确认弹窗
     contactOpen: false,  // 联系调度弹窗
-    pendingScope: 'order'
+    pendingScope: 'order',
+    screen: 'main'       // 'main' | 'msg' | 'chat'
   };
 
   const els = {
@@ -487,6 +684,10 @@
     mask: $('#mask'),
     sheet: $('#sheet'),
     sheetContact: $('#sheetContact'),
+    screenMsg: $('#screenMsg'),
+    screenChat: $('#screenChat'),
+    convSub: $('#convSub'),
+    chatMsgs: $('#chatMsgs'),
     toast: $('#toast')
   };
 
@@ -544,6 +745,10 @@
     els.sheet.hidden = !st.confirmOpen;
     els.sheetContact.hidden = !st.contactOpen;
     els.mask.hidden = !(st.confirmOpen || st.contactOpen);
+
+    /* 消息 / 会话覆盖屏 */
+    els.screenMsg.classList.toggle('show', st.screen === 'msg');
+    els.screenChat.classList.toggle('show', st.screen === 'chat');
 
     $$('[data-scope]').forEach(o => o.classList.toggle('selected', o.dataset.scope === st.pendingScope));
 
@@ -637,9 +842,28 @@
       st.channel = it.dataset.channel;
       st.contactOpen = false;
       render();
-      toast(st.channel === 'wechat' ? '已通过微信联系平台调度' : '已通过 IM 联系平台调度');
+      if (st.channel === 'im'){
+        toast('已通过 IM 联系平台调度');
+        setTimeout(() => { els.toast.hidden = true; st.screen = 'msg'; render(); }, 300);
+      } else {
+        toast('已通过微信联系平台调度');
+      }
     });
   });
+
+  /* ---------- 会话列表 / 聊天 ---------- */
+  $('#convDispatch').addEventListener('click', openChat);
+  $('#msgBack').addEventListener('click', () => { st.screen = 'main'; render(); });
+  $('#chatBack').addEventListener('click', () => { st.screen = 'msg'; render(); });
+
+  function openChat(){
+    st.screen = 'chat';
+    render();
+    const rows = $$('#chatMsgs .pending');
+    rows.forEach(r => r.classList.remove('appear'));
+    rows.forEach((r, i) => setTimeout(() => r.classList.add('appear'), 260 + i * 420));
+    setTimeout(() => { els.convSub.textContent = '我：帮我找车'; }, 700);
+  }
 
   $('#contactX').addEventListener('click', () => { st.contactOpen = false; render(); });
   $('#contactCancel').addEventListener('click', () => { st.contactOpen = false; render(); });
@@ -657,6 +881,9 @@
   $('#resetBtn').addEventListener('click', () => {
     st.dnd = false; st.scope = null; st.channel = null;
     st.confirmOpen = false; st.contactOpen = false; st.pendingScope = 'order';
+    st.screen = 'main';
+    els.convSub.textContent = '请确认以200元报价';
+    $$('#chatMsgs .pending').forEach(r => r.classList.remove('appear'));
     render();
     toast('已重置为默认态：电话勿扰模式开启');
   });
