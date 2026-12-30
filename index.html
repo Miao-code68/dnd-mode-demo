@@ -776,7 +776,7 @@
         </div>
         <div class="step" data-step="4">
           <span class="n">4</span>
-          <div><b>选择微信 / IM 调度</b><p>微信 → 「正在连接」跳企业微信海报；IM → 会话列表 → 调度员会话，自动推送订单卡片与「帮我找车」。</p></div>
+          <div><b>选择微信 / IM 调度</b><p>微信 → 「正在连接」跳企业微信海报；IM → 直接进入调度员会话，自动推送订单卡片与「帮我找车」，返回可看会话列表。</p></div>
         </div>
         <div class="step" data-step="5">
           <span class="n">5</span>
@@ -990,7 +990,7 @@
       render();
       if (st.channel === 'im'){
         toast('已通过 IM 联系平台调度');
-        setTimeout(() => { els.toast.hidden = true; st.screen = 'msg'; render(); }, 300);
+        setTimeout(() => { els.toast.hidden = true; openChat(); }, 300);
       } else {
         toast('已通过微信联系平台调度');
         setTimeout(() => { els.toast.hidden = true; st.screen = 'wx'; render(); }, 300);
