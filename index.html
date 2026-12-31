@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>货拉拉 · 电话勿扰模式 交互 Demo</title>
+<title>货拉拉 · 找车来电通知 交互 Demo</title>
 <style>
   :root{
     --orange:#FF6A00;
@@ -350,8 +350,8 @@
   <header class="head">
     <div class="head-left">
       <div class="eyebrow">货拉拉 · 等待应答页 · 找车中</div>
-      <h1>「电话勿扰模式」交互 Demo</h1>
-      <p>在「专人帮找车」入口右侧新增勿扰开关，<b>默认关闭</b>。打开后不中断找车，只把通知方式从电话切换为 App 内消息；入口同时变为「联系平台调度帮找车」，用微信 / IM 承接用户主动沟通。</p>
+      <h1>「找车来电通知」交互 Demo</h1>
+      <p>在「专人帮找车」入口右侧新增来电通知开关，<b>默认开启</b>。关闭后不中断找车，只把通知方式从电话切换为 App 内消息；入口同时变为「联系平台调度帮找车」，用微信 / IM 承接用户主动沟通。</p>
     </div>
     <button class="reset" id="resetBtn">重置 Demo</button>
   </header>
@@ -393,8 +393,8 @@
               </div>
             </div>
             <div class="dnd-box">
-              <span class="dnd-label">电话勿扰模式</span>
-              <button class="switch" id="dndSwitch" role="switch" aria-checked="false" aria-label="电话勿扰模式"><i></i></button>
+              <span class="dnd-label">找车来电通知</span>
+              <button class="switch on" id="dndSwitch" role="switch" aria-checked="true" aria-label="找车来电通知"><i></i></button>
             </div>
           </div>
 
@@ -465,7 +465,7 @@
           <span class="sheet-ico">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 8A5.5 5.5 0 0 0 7 6.3"/><path d="M6 9.2V13l-1.8 3h12"/><path d="M8 4.3L19 15.4"/><path d="M10 20h4"/></svg>
           </span>
-          <div class="sheet-title">电话勿扰模式开启</div>
+          <div class="sheet-title">关闭找车来电通知</div>
           <button class="sheet-x" id="sheetX">✕</button>
         </div>
         <p class="sheet-copy">我们会继续为你找车，只是找到车后不再电话通知你。订单进度仍会在 App 内及时更新，你可以随时查看。</p>
@@ -493,7 +493,7 @@
           </button>
         </div>
 
-        <button class="sheet-primary" id="confirmBtn">确认开启</button>
+        <button class="sheet-primary" id="confirmBtn">确认关闭</button>
         <button class="sheet-cancel" id="cancelBtn">取消</button>
       </div>
 
@@ -506,7 +506,7 @@
           <div class="sheet-title">联系平台调度帮找车</div>
           <button class="sheet-x" id="contactX">✕</button>
         </div>
-        <p class="sheet-copy">电话勿扰期间不打调度电话，你可以用下面两种文字方式联系调度，找车进度会实时同步。</p>
+        <p class="sheet-copy">关闭来电通知期间不打调度电话，你可以用下面两种文字方式联系调度，找车进度会实时同步。</p>
 
         <div class="rowcard">
           <button class="row contact-row" data-channel="wechat">
@@ -631,7 +631,7 @@
           <div class="daydiv">今天 20:40</div>
           <div class="msgrow">
             <div class="avt">调</div>
-            <div class="bubble">师傅您好，我是货拉拉官方调度员。您已开启电话勿扰，我在这里帮您找车。</div>
+            <div class="bubble">师傅您好，我是货拉拉官方调度员。您已关闭找车来电通知，我在这里帮您找车。</div>
           </div>
           <div class="msgrow me pending">
             <div class="avt me">货</div>
@@ -754,7 +754,7 @@
     <aside class="panel">
       <div class="panel-card">
         <div class="pc-title">当前状态</div>
-        <div class="kv"><span>电话勿扰模式</span><b id="sSwitch">开启</b></div>
+        <div class="kv"><span>找车来电通知</span><b id="sSwitch">开启</b></div>
         <div class="kv"><span>勿扰范围</span><b id="sScope" class="dim">—</b></div>
         <div class="kv"><span>入口文案</span><b id="sEntry">专人帮找车</b></div>
         <div class="kv"><span>沟通渠道</span><b id="sChannel">电话通知</b></div>
@@ -764,15 +764,15 @@
         <div class="pc-title">交互链路</div>
         <div class="step" data-step="1">
           <span class="n">1</span>
-          <div><b>默认态：开关关闭</b><p>入口为「专人帮找车」，找到车正常电话通知；开关与入口同行，不新增卡片。</p></div>
+          <div><b>默认态：通知开启</b><p>入口为「专人帮找车」，找到车正常电话通知；开关与入口同行，不新增卡片。</p></div>
         </div>
         <div class="step" data-step="2">
           <span class="n">2</span>
-          <div><b>打开开关 → 底部弹窗确认</b><p>弹出「电话勿扰模式开启」，先讲清「继续找车、只是不打电话」，再让用户选「本单勿扰 / 今日勿扰」，确认开启 / 取消。</p></div>
+          <div><b>关闭开关 → 底部弹窗确认</b><p>弹出「关闭找车来电通知」，先讲清「继续找车、只是不打电话」，再让用户选「本单勿扰 / 今日勿扰」，确认关闭 / 取消。</p></div>
         </div>
         <div class="step" data-step="3">
           <span class="n">3</span>
-          <div><b>勿扰生效 → 入口换文案</b><p>「专人帮找车」变为「联系平台调度帮找车」，点击弹出微信 / IM 底部弹窗。</p></div>
+          <div><b>通知关闭 → 入口换文案</b><p>「专人帮找车」变为「联系平台调度帮找车」，点击弹出微信 / IM 底部弹窗。</p></div>
         </div>
         <div class="step" data-step="4">
           <span class="n">4</span>
@@ -780,14 +780,14 @@
         </div>
         <div class="step" data-step="5">
           <span class="n">5</span>
-          <div><b>关闭开关（可选）</b><p>再次关闭开关即恢复「专人帮找车」与电话通知，勿扰范围与渠道状态一并清空。</p></div>
+          <div><b>重新打开开关（可选）</b><p>再次打开开关即恢复「专人帮找车」与电话通知，勿扰范围与渠道状态一并清空。</p></div>
         </div>
       </div>
 
       <div class="panel-card">
         <div class="pc-title">设计要点</div>
         <ul class="points">
-          <li>开关与状态一致：<b>默认关闭 = 正常电话通知</b>，打开开关即进入勿扰；确认前不改变入口与副标题，取消则回到关闭态。</li>
+          <li>开关与状态一致：<b>默认开启 = 正常电话通知</b>，关闭开关才进入勿扰；确认前不改变入口与副标题，取消则回到开启态。</li>
           <li>弹窗先给承诺再给选项：<span class="hi">继续找车</span>、<span class="hi">只是不打电话</span>、<span class="hi">进度在 App 内可见</span>，降低「关掉就没人管我了」的顾虑。</li>
           <li>本单 / 今日两档覆盖一次性与全天诉求，今日勿扰次日 0:00 自动恢复，避免长期静默。</li>
           <li>勿扰后电话通道关闭，入口改用微信 / IM 承接，用户仍有主动催车、补信息的路径。</li>
@@ -847,7 +847,7 @@
   }
 
   function render(){
-    const on = st.dnd || st.confirmOpen;
+    const on = !(st.dnd || st.confirmOpen);
 
     /* 开关 */
     els.sw.classList.toggle('on', on);
@@ -900,7 +900,7 @@
 
     /* 状态面板 */
     const sSwitch = $('#sSwitch');
-    sSwitch.textContent = st.dnd ? '开启' : '关闭';
+    sSwitch.textContent = st.dnd ? '关闭' : '开启';
     sSwitch.classList.toggle('hot', st.dnd);
     sSwitch.classList.remove('dim');
 
@@ -959,8 +959,8 @@
     st.confirmOpen = false;
     render();
     toast(st.scope === 'day'
-      ? '已开启今日勿扰：今天不再有调度电话给你'
-      : '已开启本单勿扰：这一单不再有调度电话给你');
+      ? '已关闭今日来电通知：今天不再有调度电话给你'
+      : '已关闭本单来电通知：这一单不再有调度电话给你');
   });
 
   function cancelConfirm(silent){
@@ -1060,7 +1060,7 @@
     els.convSub.textContent = '请确认以200元报价';
     $$('#chatMsgs .pending').forEach(r => r.classList.remove('appear'));
     render();
-    toast('已重置为默认态：电话勿扰模式关闭');
+    toast('已重置为默认态：找车来电通知开启');
   });
 
   render();
